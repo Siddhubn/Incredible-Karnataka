@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incredible Karnataka — Short-form place videos for Karnataka</title>
+  <meta name="description" content="Incredible Karnataka is a Next.js app for discovering Karnataka places through short videos, with explorer, creator, and admin flows inside a 430px mobile shell.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/Incredible-Karnataka/">
+  <meta property="og:title" content="Incredible Karnataka">
+  <meta property="og:description" content="Incredible Karnataka is a Next.js app for discovering Karnataka places through short videos, with explorer, creator, and admin flows inside a 430px mobile shell.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/Incredible-Karnataka/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">Incredible Karnataka</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">TypeScript · Next.js</p>
+          <h1 id="content" tabindex="-1">Incredible Karnataka</h1>
+          <p class="tagline">Browse short videos of real Karnataka places, upload as a creator, or moderate as an admin.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Next.js 16</li>
+            <li>React 19</li>
+            <li>TypeScript</li>
+            <li>MongoDB</li>
+            <li>Cloudinary</li>
+            <li>Tailwind CSS v4</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/Incredible-Karnataka">View on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="48" y="12" width="64" height="136" rx="18" stroke="#ffffff" stroke-width="3"/>
+            <rect x="58" y="28" width="44" height="88" rx="4" fill="#141414" stroke="#e10600" stroke-width="2"/>
+            <circle cx="80" cy="132" r="5" fill="#ffffff"/>
+            <path d="M68 48h24M68 58h18M68 68h20" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="112" cy="52" r="14" fill="#e10600"/>
+            <path d="M112 44v16M104 52h16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Shell</dt>
+              <dd>430px mobile container</dd>
+            </div>
+            <div>
+              <dt>Roles</dt>
+              <dd>Explorer, Creator, Admin</dd>
+            </div>
+            <div>
+              <dt>Review</dt>
+              <dd>PENDING → APPROVED</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>Incredible Karnataka is a Next.js App Router project. The UI is locked to a centered <code>max-w-[430px]</code> shell in <code>src/app/layout.tsx</code>, so the same mobile layout shows on phone and desktop.</p>
+          <p>Explorers sign up, open a home feed of places and stories, swipe the ROAM feed at <code>/explore</code>, search, save videos, build itineraries, and open a Google Maps view at <code>/map</code>. Creators work under <code>/creator/*</code>. Admins work under <code>/admin/*</code>.</p>
+          <p>Auth uses a JWT in the HTTP-only <code>ik_token</code> cookie. <code>src/middleware.ts</code> sends logged-in users away from <code>/login</code> and <code>/signup</code>, keeps <code>/creator</code> for the CREATOR role, keeps <code>/admin</code> for ADMIN, and redirects legacy <code>/upload</code> to <code>/creator/upload</code>.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Home and ROAM</h3>
+            <p><code>/</code> is the authenticated home with mood filters, radius, gems, and trending. <code>/explore</code> is a vertical reel feed with For you, Nearby, and Following tabs, IntersectionObserver autoplay, and paged <code>GET /api/videos</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Places and trips</h3>
+            <p><code>/place/[id]</code> shows place detail, directions, save, and share. <code>/itineraries</code> creates and edits trips through <code>/api/itineraries</code>. <code>/saved</code> lists bookmarked videos from <code>/api/videos/saved</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Creator upload</h3>
+            <p>At <code>/creator/upload</code>, creators pick MP4, MOV, or WEBM under 200MB, fill place fields, upload through Cloudinary (<code>src/lib/cloudinary/upload.ts</code>), then <code>POST /api/videos</code>. New rows start as PENDING.</p>
+          </article>
+          <article class="card">
+            <h3>Admin moderation</h3>
+            <p><code>/admin/videos</code> lists the queue. Approve and reject hit <code>PATCH /api/admin/videos/:id/approve</code> and <code>.../reject</code>. Delete uses <code>DELETE /api/admin/videos/:id</code>. Admins cannot self-register as ADMIN through signup.</p>
+          </article>
+          <article class="card">
+            <h3>Map</h3>
+            <p><code>/map</code> loads <code>MapPageClient</code> with <code>NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> and an optional <code>NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID</code> (fallback <code>DEMO_MAP_ID</code>).</p>
+          </article>
+          <article class="card">
+            <h3>Auth cookie</h3>
+            <p>Login and signup set <code>ik_token</code> for seven days. <code>JWT_EXPIRES_IN</code> defaults to <code>7d</code> when unset. <code>GET /api/auth/me</code> rehydrates the session on load.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this as your own Next.js app with MongoDB and Cloudinary. There is no separate public app URL in the repository metadata, so this page is the GitHub Pages showcase only.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Local place discovery</h3>
+            <p>Browse approved Karnataka place videos by category, district, or distance when geolocation is available.</p>
+          </article>
+          <article class="card">
+            <h3>Creator documentation</h3>
+            <p>Upload a short clip tied to a named place and district, then track PENDING, APPROVED, or REJECTED status in the creator portal.</p>
+          </article>
+          <article class="card">
+            <h3>Trip planning</h3>
+            <p>Save videos and group places into itineraries for a weekend or a district route.</p>
+          </article>
+          <article class="card">
+            <h3>Content review</h3>
+            <p>Admins clear the moderation queue before a video appears in the public feed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>Node.js and npm (the repo has no <code>engines</code> field; <code>package.json</code> pins Next.js 16.2.9 and React 19.2.4).</li>
+            <li>A MongoDB database URI.</li>
+            <li>A Cloudinary cloud for video upload (client upload uses the unsigned preset name <code>video_upload_preset</code> in <code>src/lib/cloudinary/upload.ts</code>).</li>
+            <li>Optional: a Google Maps JavaScript API key for <code>/map</code>.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone and install</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-install" aria-label="Copy install commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-install">git clone https://github.com/Siddhubn/Incredible-Karnataka.git
+cd Incredible-Karnataka
+npm install</code></pre>
+        </div>
+        <p>The README still says to copy <code>.env.local.example</code>. That file is not in the repo. Create <code>.env.local</code> yourself with the names below.</p>
+
+        <h3>Environment variables</h3>
+        <p>Names only, no values. Taken from the source that reads them:</p>
+        <dl class="env-list">
+          <div>
+            <dt>MONGODB_URI</dt>
+            <dd>Required. Used by <code>src/lib/db/connect.ts</code> and <code>src/lib/mongoose.ts</code>.</dd>
+          </div>
+          <div>
+            <dt>JWT_SECRET</dt>
+            <dd>Required. Signs and verifies the <code>ik_token</code> cookie in <code>src/lib/auth/jwt.ts</code>.</dd>
+          </div>
+          <div>
+            <dt>JWT_EXPIRES_IN</dt>
+            <dd>Optional. Token lifetime for <code>signToken</code>. Falls back to <code>7d</code>.</dd>
+          </div>
+          <div>
+            <dt>NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</dt>
+            <dd>Required for the client upload helper in <code>src/lib/cloudinary/config.ts</code>.</dd>
+          </div>
+          <div>
+            <dt>NEXT_PUBLIC_CLOUDINARY_API_KEY</dt>
+            <dd>Used by the same client config when appending <code>api_key</code> to the upload form.</dd>
+          </div>
+          <div>
+            <dt>CLOUDINARY_CLOUD_NAME</dt>
+            <dd>Used by <code>POST /api/upload/sign</code>. The creator upload page does not call that route today; it uploads with the unsigned preset instead.</dd>
+          </div>
+          <div>
+            <dt>CLOUDINARY_API_KEY</dt>
+            <dd>Server signing key for <code>/api/upload/sign</code>.</dd>
+          </div>
+          <div>
+            <dt>CLOUDINARY_API_SECRET</dt>
+            <dd>Server secret for <code>/api/upload/sign</code> and for <code>src/lib/cloudinary/config.ts</code>.</dd>
+          </div>
+          <div>
+            <dt>NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</dt>
+            <dd>Optional for <code>/map</code>. Falls back to an empty string.</dd>
+          </div>
+          <div>
+            <dt>NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID</dt>
+            <dd>Optional. Falls back to <code>DEMO_MAP_ID</code> in <code>src/features/map/MapView.tsx</code>.</dd>
+          </div>
+        </dl>
+        <p><code>src/lib/firebase/config.ts</code> still lists Firebase <code>NEXT_PUBLIC_FIREBASE_*</code> names, but the whole module is commented out. The README Firebase block is outdated relative to the Cloudinary upload path.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Start</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-run" aria-label="Copy start command">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-run">npm run dev</code></pre>
+        </div>
+        <p>Then open:</p>
+        <ul class="route-list">
+          <li><code>http://localhost:3000/</code> home or landing</li>
+          <li><code>http://localhost:3000/explore</code> ROAM feed</li>
+          <li><code>http://localhost:3000/login</code> and <code>/signup</code></li>
+          <li><code>http://localhost:3000/creator/upload</code> creator upload</li>
+          <li><code>http://localhost:3000/admin/videos</code> moderation</li>
+          <li><code>http://localhost:3000/map</code> map</li>
+        </ul>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Other package scripts</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-scripts" aria-label="Copy package scripts">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-scripts">npm run build
+npm run start
+npm run lint
+npm run seed
+npm run seed:places
+npm run import:youtube
+npm run seed:media</code></pre>
+        </div>
+        <p><code>seed</code>, <code>seed:places</code>, <code>import:youtube</code>, and <code>seed:media</code> point at <code>scripts/</code> and <code>src/scripts/</code> files that are not in the repository, so those four commands fail until the scripts are added.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Next.js 16.2.9</strong>
+            <p>App Router pages under <code>src/app/</code>, API routes under <code>src/app/api/</code>, middleware in <code>src/middleware.ts</code>.</p>
+          </li>
+          <li>
+            <strong>React 19.2.4 and TypeScript</strong>
+            <p>Client pages and feature modules under <code>src/features/</code> and <code>src/components/</code>.</p>
+          </li>
+          <li>
+            <strong>Tailwind CSS v4</strong>
+            <p>PostCSS plugin in <code>postcss.config.mjs</code>; theme and shell styles in <code>src/app/globals.css</code>.</p>
+          </li>
+          <li>
+            <strong>MongoDB and Mongoose</strong>
+            <p>Models in <code>src/models/</code> (User, Video, Place, Media, Itinerary, SavedVideo). Most routes call <code>connectDB</code> from <code>src/lib/db/connect.ts</code>.</p>
+          </li>
+          <li>
+            <strong>JWT auth</strong>
+            <p><code>jsonwebtoken</code> for signing, <code>jose</code> for verify in middleware-safe code, cookie name <code>ik_token</code>.</p>
+          </li>
+          <li>
+            <strong>Cloudinary</strong>
+            <p>Video upload helper and <code>cloudinary</code> package for <code>/api/upload/sign</code>. Firebase Storage helpers in <code>src/lib/firebase/</code> are fully commented out.</p>
+          </li>
+          <li>
+            <strong>Google Maps</strong>
+            <p><code>@googlemaps/markerclusterer</code> plus Maps JS loading in <code>src/features/map/</code>.</p>
+          </li>
+          <li>
+            <strong>UI libraries</strong>
+            <p>Lucide React icons, selected Radix primitives, Framer Motion, axios for the Cloudinary XHR upload.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are next steps already visible in the code and docs, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Add the <code>.env.local.example</code> file the README tells you to copy, and document Cloudinary plus Google Maps keys instead of the old Firebase block.</li>
+          <li>Bring the README structure and version claims in line with the tree. It still describes Next.js 15, Firebase Storage, and routes such as <code>/upload</code> that middleware now redirects.</li>
+          <li>Add the seed and importer files named in <code>package.json</code> (<code>scripts/seed.ts</code>, <code>scripts/seedPlaces.ts</code>, <code>scripts/youtubeImporter.ts</code>, <code>src/scripts/mediaseed.ts</code>), or remove those scripts.</li>
+          <li>Either call <code>POST /api/upload/sign</code> from the creator upload flow, or stop maintaining that unused signed-upload route while the client uses the unsigned <code>video_upload_preset</code>.</li>
+          <li>Align Cloudinary env names. Client config reads <code>NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code>; the active sign route reads <code>CLOUDINARY_CLOUD_NAME</code>.</li>
+          <li>Allow Cloudinary image hosts in <code>next.config.ts</code>. <code>images.remotePatterns</code> still lists only Firebase storage hostnames.</li>
+          <li>Wire likes and comments, or drop the local-only toggles. Place pages flip <code>liked</code> in React state with no likes API; <code>VideoCard</code> still declares unused like state.</li>
+          <li>Implement the Following explore tab and admin reports. Following does not change the fetch query today, and <code>/admin/reports</code> is marked as a V2 placeholder.</li>
+          <li>Replace hardcoded <code>DISTRICT_BARS</code> and fake <code>weeklyViews</code> on creator and admin analytics with real aggregates.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>

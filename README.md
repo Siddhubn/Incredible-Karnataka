@@ -1,5 +1,7 @@
 # Incredible Karnataka — V1 MVP
 
+**Live site:** https://siddhubn.github.io/Incredible-Karnataka/
+
 > Hyperlocal short-form video discovery platform for authentic places, hidden gems, food trails and cultural stories across Karnataka.
 
 ---
